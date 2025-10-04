@@ -62,13 +62,8 @@ public class UserDTO {
     public static UserDTO fromEntity(User user) {
         UserDTO dto = new UserDTO();
         dto.setId(user.getId());
-        dto.setUsername(user.getUsername());
         dto.setEmail(user.getEmail());
-        dto.setName(user.getName());
-        dto.setPhone(user.getPhone());
         dto.setEnabled(user.isEnabled());
-        dto.setBrsmMember(user.isBrsmMember());
-        dto.setProfkomMember(user.isProfkomMember());
         dto.setRoles(user.getRoles().stream().map(r -> r.getName()).toList());
         return dto;
     }

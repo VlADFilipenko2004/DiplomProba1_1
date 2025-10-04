@@ -11,14 +11,7 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
-
-    Optional<User> findByUsername(String username);
-
+    Optional<User> findByPassportIdentifier(String passportIdentifier);
     Optional<User> findByEmail(String email);
-
-    @Query("SELECT u FROM User u JOIN u.roles r WHERE r.name = :roleName")
-    List<User> findByRoleName(@Param("roleName") String roleName);
-
-    @Query("SELECT u FROM User u JOIN u.roles r WHERE r.name = :roleName AND LOWER(u.name) LIKE LOWER(CONCAT('%', :name, '%'))")
-    List<User> findByNameContaining(@Param("roleName") String roleName, @Param("name") String name);
+    Optional<User> findByPhoneNumber(String phoneNumber);
 }

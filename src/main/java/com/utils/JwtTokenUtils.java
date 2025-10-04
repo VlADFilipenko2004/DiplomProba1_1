@@ -1,6 +1,5 @@
 package com.utils;
 
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -11,7 +10,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
-import java.security.Key;
+import javax.crypto.SecretKey;
 import java.time.Duration;
 import java.util.Date;
 import java.util.HashMap;
@@ -29,7 +28,7 @@ public class JwtTokenUtils {
     @Value("${jwt.lifetime}")
     private Duration jwtLifetime;
 
-    private Key getSigningKey() {
+    private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes());
     }
 
@@ -39,11 +38,6 @@ public class JwtTokenUtils {
         List<String> rolesList = userDetails.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.toList());
-
-//        log.info("Роли в userDetails: {}", userDetails.getAuthorities().toString()); // Новое логирование
-        log.info("Роли при генерации токена: {}", rolesList);
-
-        // Добавляем роли в payload токена
         claims.put("roles", rolesList);
 
         Date issuedDate = new Date();
@@ -57,8 +51,6 @@ public class JwtTokenUtils {
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
-
-
 
     public String getUsername(String token) {
         return getAllClaimsFromToken(token).getSubject();
